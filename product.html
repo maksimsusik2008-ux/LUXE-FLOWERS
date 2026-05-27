@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Детали букета</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+   <script src="js/data.js"></script>
+</head>
+
+<body class="product-page">
+    <main class="product-container">
+        <div class="back-btn-wrapper">
+            <a href="index.html#catalog" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i> Назад
+            </a>
+        </div>
+
+        <div class="product-gallery">
+            <div class="main-image-wrapper">
+                <button class="gallery-arrow prev" onclick="navGallery('prev')">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <img id="current-img" src="" alt="Фото">
+                <button class="gallery-arrow next" onclick="navGallery('next')">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+            <div class="thumbnails">
+                <img src="" onclick="changeImage(0)" class="thumb-0 active-thumb">
+                <img src="" onclick="changeImage(1)" class="thumb-1">
+                <img src="" onclick="changeImage(2)" class="thumb-2">
+            </div>
+        </div>
+
+        <div class="product-info">
+            <h1>Завантаження...</h1>
+            <p class="p-price" style="font-size: 24px; font-weight: bold;"></p>
+
+            <div id="height-selector" style="display: none; margin: 20px 0;">
+                <label>Выберите высоту:</label>
+                <div id="height-buttons" style="display:flex; gap:10px; margin-top:10px;"></div>
+            </div>
+
+            <a href="https://t.me/LuxxFlowers" target="_blank" class="btn-buy">
+                <i class="fa-solid fa-bag-shopping"></i> Купить
+            </a>
+
+            <div class="product-description">
+                <p></p>
+                <p id="comp-text"></p>
+            </div>
+        </div>
+    </main>
+
+    <div id="lightbox" class="lightbox">
+        <button class="close-lightbox" onclick="closeLightbox()">&times;</button>
+        <button class="gallery-arrow prev" onclick="navLightbox('prev')">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="Полноэкранное фото">
+        <button class="gallery-arrow next" onclick="navLightbox('next')">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+
+<script src="js/main.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = parseInt(urlParams.get('id'));
+        let product = products.find(p => p.id == productId) || boxesData.find(b => b.id == productId);
+
+        if (product) {
+            const backBtn = document.querySelector('.back-btn');
+            if (backBtn) {
+                backBtn.href = `index.html#prod-${product.id}`;
+            }
+
+            document.querySelector('h1').innerText = product.name;
+            document.querySelector('.p-price').innerText = product.price + ' р.';
+            document.querySelector('.product-description p').innerText = product.description;
+            document.getElementById('comp-text').innerHTML = `<strong>Состав:</strong> ${product.composition}`;
+
+            currentImages = product.images;
+            const thumbs = [document.querySelector('.thumb-0'), document.querySelector('.thumb-1'), document.querySelector('.thumb-2')];
+            thumbs.forEach((thumb, i) => {
+                if (product.images[i]) {
+                    thumb.src = product.images[i];
+                    thumb.style.display = 'block';
+                } else {
+                    thumb.style.display = 'none';
+                }
+            });
+            changeImage(0);
+
+            if (product.availableHeights) {
+                document.getElementById('height-selector').style.display = 'block';
+                const wrapper = document.getElementById('height-buttons');
+                wrapper.innerHTML = product.availableHeights.map(h => `<button onclick="selectHeight(${h})" class="h-btn" id="h-${h}">${h} см</button>`).join('');
+                selectHeight(product.availableHeights[0]);
+            }
+        } else {
+            document.querySelector('h1').innerText = "Товар не знайдено";
+        }
+
+        // Виправлено: функція тепер працює коректно з глобальним об'єктом product
+        function selectHeight(h) {
+            if (!product) return;
+            document.querySelector('.p-price').innerText = product.heightPrices[h] + ' р.';
+            document.querySelectorAll('.h-btn').forEach(b => b.classList.remove('active'));
+            const currentBtn = document.getElementById('h-' + h);
+            if (currentBtn) currentBtn.classList.add('active');
+        }
+    </script>
+</body>
+
+</html>

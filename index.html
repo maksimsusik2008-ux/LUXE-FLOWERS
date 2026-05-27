@@ -1,0 +1,67 @@
+<!DOCTYPE HTML>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE FLOWERS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <section class="hero" data-aos="fade-in" data-aos-duration="1500">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1 data-aos="zoom-in" data-aos-delay="300">LUXE FLOWERS</h1>
+            <p data-aos="fade-up" data-aos-delay="600">Дарите эмоции вместе с цветами Luxe</p>
+            <a href="#catalog" class="arrow-down"><i class="fa-solid fa-chevron-down"></i></a>
+        </div>
+    </section>
+    <section id="catalog" class="catalog">
+
+        <div class="category-tabs" data-aos="fade-up">
+            <button class="tab-btn active" onclick="switchCategory('bouquets')">Авторские Букеты</button>
+            <button class="tab-btn" onclick="switchCategory('boxes')">Сладкие Боксы</button>
+        </div>
+
+        <h2 id="catalog-title" data-aos="fade-up">Наши Букеты</h2>
+
+
+
+        <div id="bouquets-section">
+            <div class="products-grid" id="catalog-grid"></div>
+            <div class="pagination" data-aos="fade-up" id="pagination-controls"></div>
+        </div>
+
+        <div id="boxes-section" style="display: none;">
+            <div class="products-grid" id="boxes-grid"></div>
+        </div>
+    </section>
+    <section class="advantages" data-aos="fade-up">
+        <h2 class="adv-title">Наши преимущества</h2>
+        <div class="advantages-grid">
+            <div class="adv-item" data-aos="fade-up" data-aos-delay="100">
+                <h3>Свежие цветы каждый день</h3>
+                <p>Мы работаем напрямую с поставщиками — без увядших листьев.</p>
+            </div>
+            <div class="adv-item" data-aos="fade-up" data-aos-delay="200">
+                <h3>Доставка от 1 часа</h3>
+                <p>Когда цветы нужны сейчас, а не завтра.</p>
+            </div>
+            <div class="adv-item" data-aos="fade-up" data-aos-delay="300">
+                <h3>Авторские композиции</h3>
+                <p>Флористы создают букеты, которые не сыщешь в... супермаркете.</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html> 
